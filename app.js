@@ -235,7 +235,8 @@ function renderTable() {
       a.description
     ].some(value =>
       String(value || '').toLowerCase().includes(q)
-    ))
+    )
+     )
   );
 
   document.getElementById('resultCount').textContent =
