@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LIBRA — Sistem Arsip Perpustakaan</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark">L</div><div><b>LIBRA</b><small>Library Archive System</small></div></div>
+    <div class="side-label">MENU UTAMA</div>
+    <nav>
+      <button class="nav-item active" data-view="dashboard"><span class="nav-icon">▦</span> Dashboard</button>
+      <button class="nav-item" data-view="archives"><span class="nav-icon">▤</span> Data Arsip <span class="nav-count" id="navCount">0</span></button>
+    </nav>
+    <div class="side-label side-label-spaced">PENGELOLAAN</div>
+    <nav>
+      <button class="nav-item" data-action="add"><span class="nav-icon">＋</span> Tambah Arsip</button>
+      <button class="nav-item" data-action="export"><span class="nav-icon">⇩</span> Export Laporan</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="help-card"><div class="help-icon">✦</div><b>Kelola arsip lebih mudah</b><p>Data tersimpan otomatis di perangkat Anda.</p></div>
+      <div class="profile"><div class="avatar">PA</div><div><b>Petugas Arsip</b><small>Administrator</small></div><span class="profile-dots">•••</span></div>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><button class="mobile-menu" id="mobileMenu">☰</button><div class="crumb">Perpustakaan <span>/</span> <b id="crumbCurrent">Dashboard</b></div><div class="top-actions"><span class="status-dot"></span><span class="online-text">Sistem aktif</span><div class="top-avatar">PA</div></div></header>
+    <section class="page" id="dashboardView">
+      <div class="welcome-row"><div><div class="eyebrow">SISTEM INFORMASI PENGARSIPAN</div><h1>Dashboard</h1><p class="subheading">Selamat datang! Berikut ringkasan pengelolaan arsip perpustakaan.</p></div><button class="primary-btn" id="addFromDash">＋ Tambah Arsip</button></div>
+      <div class="stat-grid">
+        <article class="stat-card"><div class="stat-top"><span>Total Arsip</span><span class="stat-icon blue">▤</span></div><strong id="statTotal">0</strong><small>Seluruh dokumen terdata</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Surat Masuk</span><span class="stat-icon green">↘</span></div><strong id="statIncoming">0</strong><small>Dokumen diterima</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Surat Keluar</span><span class="stat-icon orange">↗</span></div><strong id="statOutgoing">0</strong><small>Dokumen diterbitkan</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Jenis Arsip</span><span class="stat-icon purple">◈</span></div><strong id="statCategories">0</strong><small>Kategori yang digunakan</small></article>
+      </div>
+      <div class="dashboard-grid">
+        <section class="panel recent-panel"><div class="panel-heading"><div><h2>Arsip Terbaru</h2><p>Dokumen yang terakhir ditambahkan</p></div><button class="text-btn" data-view="archives">Lihat semua →</button></div><div class="recent-list" id="recentList"></div></section>
+        <section class="panel category-panel"><div class="panel-heading"><div><h2>Kategori Arsip</h2><p>Distribusi dokumen</p></div></div><div id="categorySummary" class="category-summary"></div></section>
+      </div>
+      <div class="bottom-note"><span class="note-icon">i</span><div><b>Informasi penyimpanan</b><p>Data demo tersimpan secara lokal pada browser (Local Storage). Gunakan Export Laporan untuk menyimpan salinan data.</p></div></div>
+    </section>
+    <section class="page hidden" id="archivesView">
+      <div class="welcome-row"><div><div class="eyebrow">DATABASE DOKUMEN</div><h1>Data Arsip</h1><p class="subheading">Kelola, telusuri, dan perbarui data arsip perpustakaan.</p></div><button class="primary-btn" id="addFromList">＋ Tambah Arsip</button></div>
+      <section class="panel table-panel"><div class="table-toolbar"><div class="search-box"><span>⌕</span><input id="searchInput" placeholder="Cari nomor, judul, pencipta arsip..." autocomplete="off"></div><select id="categoryFilter"><option value="">Semua kategori</option></select><select id="typeFilter"><option value="">Semua jenis</option><option>Surat Masuk</option><option>Surat Keluar</option><option>Dokumen Internal</option><option>Lainnya</option></select><button class="secondary-btn" id="exportBtn">⇩ Export CSV</button></div>
+        <div class="table-wrap"><table><thead><tr><th>NO. ARSIP</th><th>JUDUL / DESKRIPSI</th><th>KATEGORI</th><th>JENIS</th><th>TANGGAL</th><th>LOKASI</th><th>AKSI</th></tr></thead><tbody id="archiveTable"></tbody></table></div><div class="table-footer"><span id="resultCount">Menampilkan 0 data</span><span class="pagination-label">Data tersimpan di perangkat ini</span></div></section>
+    </section>
+  </main>
+</div>
+<div class="modal-backdrop hidden" id="modalBackdrop"><div class="modal" role="dialog" aria-modal="true"><div class="modal-head"><div><div class="eyebrow">FORMULIR PENGELOLAAN</div><h2 id="modalTitle">Tambah Arsip Baru</h2></div><button class="close-btn" id="closeModal">×</button></div><form id="archiveForm"><input type="hidden" id="editId"><div class="form-grid">
+  <label>Nomor Arsip <span>*</span><input id="archiveNo" required placeholder="Contoh: ARS-2026-001"></label>
+  <label>Tanggal Arsip <span>*</span><input id="archiveDate" type="date" required></label>
+  <label class="full">Judul / Nama Dokumen <span>*</span><input id="archiveTitle" required placeholder="Masukkan judul dokumen"></label>
+  <label>Pencipta / Pengirim <span>*</span><input id="archiveCreator" required placeholder="Unit atau nama pengirim"></label>
+  <label>Kategori <span>*</span><select id="archiveCategory" required><option value="">Pilih kategori</option><option>Administrasi</option><option>Akademik</option><option>Keuangan</option><option>Kepegawaian</option><option>Perpustakaan</option><option>Umum</option></select></label>
+  <label>Jenis Arsip <span>*</span><select id="archiveType" required><option value="">Pilih jenis</option><option>Surat Masuk</option><option>Surat Keluar</option><option>Dokumen Internal</option><option>Lainnya</option></select></label>
+  <label>Lokasi Penyimpanan <span>*</span><input id="archiveLocation" required placeholder="Contoh: Lemari A / Rak 02"></label>
+  <label class="full">Keterangan<textarea id="archiveDescription" rows="3" placeholder="Catatan tambahan mengenai arsip"></textarea></label>
+</div><div class="modal-actions"><button type="button" class="secondary-btn" id="cancelModal">Batal</button><button type="submit" class="primary-btn">Simpan Arsip</button></div></form></div></div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>
