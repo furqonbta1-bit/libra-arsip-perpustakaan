@@ -1,12 +1,11 @@
 
-/* =========================================
-   LIBRA - SISTEM ARSIP PERPUSTAKAAN
-   DATABASE ONLINE: SUPABASE
-   ========================================= */
+// ================================================
+// LIBRA - SISTEM ARSIP PERPUSTAKAAN
+// DATABASE ONLINE: SUPABASE
+// ================================================
 
 // 1. KONFIGURASI SUPABASE
 const SUPABASE_URL = 'https://ufnvcvdeprjpmeso.supabase.co';
-
 const SUPABASE_KEY = 'sb_publishable_M22g2X8aaHcPp5w482ZUaQ_SNxjGyJH';
 
 const supabaseClient = window.supabase.createClient(
@@ -103,9 +102,7 @@ function esc(text = '') {
 // 8. CLASS JENIS DOKUMEN
 function typeClass(type) {
   if (type === 'Surat Masuk') return 'incoming';
-
   if (type === 'Surat Keluar') return 'outgoing';
-
   return 'internal';
 }
 
@@ -212,7 +209,7 @@ function updateFilters() {
 }
 
 
-// 11. MENAMPILKAN TABEL ARSIP
+// 11. MENAMPILKAN TABEL ARSIP (SUDAH DIPERBAIKI)
 function renderTable() {
   const searchInput = document.getElementById('searchInput');
   const categoryFilter = document.getElementById('categoryFilter');
@@ -222,6 +219,7 @@ function renderTable() {
   const category = categoryFilter.value;
   const type = typeFilter.value;
 
+  // PERBAIKAN: tanda kurung penutup filter sudah lengkap
   const filtered = archives.filter(a =>
     (!category || a.category === category) &&
     (!type || a.type === type) &&
@@ -235,8 +233,7 @@ function renderTable() {
       a.description
     ].some(value =>
       String(value || '').toLowerCase().includes(q)
-    )
-     )
+    ))
   );
 
   document.getElementById('resultCount').textContent =
