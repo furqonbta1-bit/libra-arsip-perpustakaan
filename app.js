@@ -5,7 +5,7 @@
 // ================================================
 
 // 1. KONFIGURASI SUPABASE
-const SUPABASE_URL = 'https://ufnvcvdeprjpmeso.supabase.co';
+const SUPABASE_URL = 'https://jjfvkmcdvfpnrfjbemao.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_M22g2X8aaHcPp5w482ZUaQ_SNxjGyJH';
 
 const supabaseClient = window.supabase.createClient(
@@ -209,7 +209,7 @@ function updateFilters() {
 }
 
 
-// 11. MENAMPILKAN TABEL ARSIP (SUDAH DIPERBAIKI)
+// 11. MENAMPILKAN TABEL ARSIP
 function renderTable() {
   const searchInput = document.getElementById('searchInput');
   const categoryFilter = document.getElementById('categoryFilter');
@@ -219,7 +219,6 @@ function renderTable() {
   const category = categoryFilter.value;
   const type = typeFilter.value;
 
-  // PERBAIKAN: tanda kurung penutup filter sudah lengkap
   const filtered = archives.filter(a =>
     (!category || a.category === category) &&
     (!type || a.type === type) &&
